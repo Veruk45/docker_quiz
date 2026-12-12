@@ -1,0 +1,720 @@
+{
+    "JS": [
+      {
+        "id": 1,
+        "question": "Is it true that we can only run one process per container? (select which sentences are true)",
+        "options": [
+          { "a": "We cannot execute more than one process per container. This is a limitation." },
+          { "b": "We can run more than one process per container, but it is not recommended." },
+          { "c": "We will only run one process per container to follow microservices logic." },
+          { "d": "All of the above sentences are false." }
+        ],
+        "answer": "We can run more than one process per container, but it is not recommended."
+      },
+      {
+        "id": 2,
+        "question": "What kernel facilities provide host CPU resource isolation on containers?",
+        "options": [
+          { "a": "Kernel namespaces." },
+          { "b": "Cgroups (control groups)." },
+          { "c": "Kernel domains." },
+          { "d": "None of them. It is not possible to isolate host resources." }
+        ],
+        "answer": "Cgroups (control groups)."
+      },
+      {
+        "id": 3,
+        "question": "Which of the following sentences are true?",
+        "options": [
+          { "a": "All containers will run as root by default." },
+          { "b": "The user namespace will allow us to map UID 0 to another one on ourhost system, controlled and without any non-required privileges" },
+          { "c": "As the Docker daemon runs as root, only root users can run containers on Docker hosts." },
+          { "d": "All of the above sentences are false." }
+        ],
+        "answer": "The user namespace will allow us to map UID 0 to another one on ourhost system, controlled and without any non-required privileges"
+      },
+      {
+        "id": 4,
+        "question": "What have we learned about Windows Docker hosts?",
+        "options": [
+          { "a": "Linux containers can run on Windows hosts too." },
+          { "b": "Windows Hyper-V containers will run a small virtual machine, providing the required resources for containers and do not have any Windows operating system dependencies." },
+          { "c": "Windows Process Isolation requires system DLLs and services on containers to run properly, and do not provide complete portability." },
+          { "d": "Windows images are bigger than Linux ones because Windows operating system component integrations are required in many cases to run even small processes." }
+        ],
+        "answer": [
+          "Linux containers canrun on Windows hosts too.",
+          "Windows images are bigger than Linux ones because Windows operating system component integrations are required in many cases to run even small processes.",
+          "Windows Process Isolation requires system DLLs and services on containers to run properly, and do not provide complete portability."
+        ]
+      },
+      {
+        "id": 5,
+        "question": "Which of the following sentences are true regarding the Docker daemon configuration?",
+        "options": [
+          { "a": "We will configure Docker daemon on Linux using JSON format keys and values on /etc/docker/daemon.json or systemd unit files." },
+          { "b": "On Windows hosts, we will use %programdata%\\docker\\config\\daemon.json to configure Docker daemon." },
+          { "c": "By default, the Docker client connection to the remote Docker daemon is insecure." },
+          { "d": "None of the above sentences are true" }
+        ],
+        "answer": [
+	        "We will configure Docker daemon on Linux using JSON format keys and values on /etc/docker/daemon.json or systemd unit files.",
+	        "On Windows hosts, we will use %programdata%\\docker\\config\\daemon.json to configure Docker daemon."
+	      ]
+      },
+      
+      {
+        "id": 6,
+        "question": "How can we uniquely identify an image?",
+        "options": [
+          { "a": "All images with their tags are unique" },
+          { "b": "The image ID is what really makes an image unique; we can have an image ID with many names and tags, but they will all reference the same layers and meta-information" },
+          { "c": "Only base images on the root registry namespace are unique because all other images are based on these" },
+          { "d": "All the preceding answers are correct" }
+        ],
+        "answer": "The image ID is what really makes an image unique; we can have an image ID with many names and tags, but they will all reference the same layers and meta-information"
+      },
+      {
+        "id": 7,
+        "question": "Which methods can be used to create container images?",
+        "options": [
+          { "a": "We can build images from containers, committing their read-write layers on top of read-only ones" },
+          { "b": "We can use a Dockerfile, starting with a base image" },
+          { "c": "We can start from an empty one, known as scratch" },
+          { "d": "All of the above." }
+        ],
+        "answer": "All of the above."
+      },
+      {
+        "id": 8,
+        "question": "Which image creation methods are reproducible?",
+        "options": [
+          { "a": "Committing containers to images is reproducible because we know which steps we followed" },
+          { "b": "Using Dockerfiles, we will ensure that the requisite steps are written and that the creation process is reproducible" },
+          { "c": "There is no reproducible method for creating images" },
+          { "d": "All of the above options are incorrect" }
+        ],
+        "answer": "Using Dockerfiles, we will ensure that the requisite steps are written and that the creation process is reproducible"
+      },
+      {
+        "id": 9,
+        "question": "Which Dockerfile instructions admit Shell and Exec formats?",
+        "options": [
+          { "a": "RUN" },
+          { "b": "Only CMD" },
+          { "c": "ENTRYPOINT and CMD" },
+          { "d": "All Dockerfile instructions admit both Exec and Shell formats" }
+        ],
+        "answer": "ENTRYPOINT and CMD"
+      },
+      {
+        "id": 10,
+        "question": "How can we avoid using command arguments when launching a container based on an image?",
+        "options": [
+          { "a": "We can avoid user modification of the main process arguments and parameters by using the shell format for ENTRYPOINT" },
+          { "b": "It is never possible to modify the container main process" },
+          { "c": "It is always possible to modify the main container process arguments, irrespective of the ENTRYPOINT format used" },
+          { "d": "None of the above options are correct" }
+        ],
+        "answer": "We can avoid user modification of the main process arguments and parameters by using the shell format for ENTRYPOINT"
+      },
+      {
+        "id": 11,
+        "question": "Which of the following options is not available for containers?",
+        "options": [
+          { "a": "build" },
+          { "b": "update" },
+          { "c": "destroy" },
+          { "d": "create" }
+        ],
+        "answer": "update"
+      },
+      {
+        "id": 12,
+        "question": "Which of the following sentences is false?",
+        "options": [
+          { "a": "A container's life is managed using start and stop commands" },
+          { "b": "Containers always stop after 10 seconds" },
+          { "c": "Containers can be created and then started" },
+          { "d": "Volumes created during the container's lifetime must be deleted by hand unless we use the -v option when deleting the container" }
+        ],
+        "answer": "Containers always stop after 10 seconds"
+      },
+      {
+        "id": 13,
+        "question": "Which of the following sentences is true in relation to docker kill?",
+        "options": [
+          { "a": "It will kill all container processes" },
+          { "b": "It will send a SIGKILL signal to the container's main process" },
+          { "c": "It will remove the container once it is killed" },
+          { "d": "It will wait 10 seconds by default before really killing the container" }
+        ],
+        "answer": "It will send a SIGKILL signal to the container's main process"
+      },
+      {
+        "id": 14,
+        "question": "We executed a container named webserver. Which of the following sentences is false?",
+        "options": [
+          { "a": "It can be removed using docker container rm --force" },
+          { "b": "We can update its image using docker container update" },
+          { "c": "We can rename the webserver container to websrv using docker container rename" },
+          { "d": "We can view the container's output using docker container logs" }
+        ],
+        "answer": "We can update its image using docker container update"
+      },
+      {
+        "id": 15,
+        "question": "We have executed the docker container run --name app1 --user 1000 --memory 100m --privileged alpine touch /testfile command. Which of the following sentences are true?",
+        "options": [
+          { "a": "/testfile was created as root because the container was executed with all capabilities." },
+          { "b": "The container will not be able to consume more than 100 m of host memory." },
+          { "c": "/testfile was not created because we used a user with an ID of 1000 and it will not be able to write on /, the root directory." },
+          { "d": "We used --privileged. This option will disable all root capabilities inside the container and, as a result, the file can't be created." }
+        ],
+        "answer": [
+          "/testfile was not created because we used a user with an ID of 1000 and it will not be able to write on /, the root directory.",
+          "The container will not be able to consume more than 100 m of host memory."
+          ]
+      },
+      {
+        "id": 16,
+        "question": "Which of the following statements is not true?",
+        "options": [
+          { "a": "Containers are not ephemeral – once created, they will stay in the host unless they are removed." },
+          { "b": "We can run more than one container at a time using the same image." },
+          { "c": "Containers created from the same image share their filesystems." },
+          { "d": "All of these statements are false." }
+        ],
+        "answer": "Containers created from the same image share their filesystems (Containers created from the same image have their own isolated filesystem)"
+      },
+      {
+        "id": 17,
+        "question": "Which methods are allowed when creating a volume?",
+        "options": [
+          { "a": "We can manually create a volume using the docker volume create command for volume objects." },
+          { "b": "We can declare a VOLUME sentence in a Dockerfile to use a volume on containers created from a built image." },
+          { "c": "We can use Docker host filesystems inside containers as if they were Docker volumes." },
+          { "d": "Volume creation is only allowed in terms of container creation or execution." }
+        ],
+        "answer": [
+          "We can manually create a volume using the docker volume create command for volume objects.",
+          "We can declare a VOLUME sentence in a Dockerfile to use a volume on containers created from a built image."
+        ]
+      },
+      {
+        "id": 18,
+        "question": "When we remove a container, all associated volumes will be removed. Is this true?",
+        "options": [
+          { "a": "This is false. You need to use the --force or -f option on container removal." },
+          { "b": "This is false. You need to use the --volumes or -v options on container removal." },
+          { "c": "This is false. You need to use the --volumes or -v options on container removal, and only unnamed volumes are removed." },
+          { "d": "This is false. Volumes can only be removed manually using docker volume rm or docker volume purge." }
+        ],
+        "answer": "This is false. Volumes can only be removed manually using docker volume rm or docker volume purge."
+      },
+      {
+        "id": 19,
+        "question": "Which of the following statements is not true regarding container networking?",
+        "options": [
+          { "a": "By default, all exposed container ports are accessible from the Docker host" },
+          { "b": "docker network prune will remove all unused networks" },
+          { "c": "By default, all bridge networks are attachable on the fly" },
+          { "d": "Docker provides an internal DNS for each custom bridge network" }
+        ],
+        "answer": "By default, all bridge networks are attachable on the fly"
+      },
+      {
+        "id": 20,
+        "question": "Which of the following statements is true regarding a container publishing an Nginx web server with port 80 exposed?",
+        "options": [
+          { "a": "If we use the host driver, we need to run this container with NET_ADMIN capabilities." },
+          { "b": "If we use the --publish-all or -P options, a random port between 32768 and 65535 will be associated at the host level with each container port exposed. You need to add a NAT rule in iptables to allow requests to reach the container's internal port 80." },
+          { "c": "Using --publish 192.168.2.100:1080:80, we will ensure that only requests to the host IP address 192.168.2.100 on port 1080 will be redirected to the internal web server container port. (We are assuming that IP address 192.168.2.100 is a host interface.)" },
+          { "d": "If we use --publish 80 or -p 80, a random port between 32768 and 65535 will be associated at the host level with port 80, and a NAT rule will be added to iptables." }
+        ],
+        "answer": "If we use --publish 80 or -p 80, a random port between 32768 and 65535 will be associated at the host level with port 80, and a NAT rule will be added to iptables."
+      },
+      {
+        "id": 21,
+        "question": "Which of these statements is not true?",
+        "options": [
+          { "a": "Docker Compose can run multi-service applications distributed on different services." },
+          { "b": "Docker Compose can run multi-container applications on a Docker host." },
+          { "c": "Docker Compose is a software application that is not installed with standard Docker packages." },
+          { "d": "All of the above are true." }
+        ],
+        "answer": "Docker Compose is a software application that is not installed with standard Docker packages."
+      },
+      {
+        "id": 22,
+        "question": "What can we do with docker-compose?",
+        "options": [
+          { "a": "We can build all application images." },
+          { "b": "We can pull and push application component images." },
+          { "c": "We can run all application components at once." },
+          { "d": "All of the above." }
+        ],
+        "answer": "All of the above."
+      },
+      {
+        "id": 23,
+        "question": "What will happen if we execute docker-compose up with a docker-compose file in which we have defined the frontend, backend, and database services? (Choose all of the correct statements out of the following options.)",
+        "options": [
+          { "a": "Docker Compose will look for all the services' defined images and will pull them if they are not present in the current host." },
+          { "b": "Docker Compose will execute only images with the start key defined." },
+          { "c": "Docker Compose will run all containers at once and your terminal will be attached to their standard and error outputs." },
+          { "d": "All of the above are false." }
+        ],
+        "answer": [
+          "Docker Compose will look for all the services' defined images and will pull them if they are not present in the current host.",
+          "Docker Compose will run all containers at once and your terminal will be attached to their standard and error outputs."
+        ]
+      },
+      {
+        "id": 24,
+        "question": "How can we use a docker-compose file to launch application services more than once?",
+        "options": [
+          { "a": "In actual fact, we cannot do that, but we can launch service process instances using the scale action. This service name will resolve to all replica IP addresses." },
+          { "b": "Docker Compose will only execute images with the start key defined." },
+          { "c": "Docker Compose will run all the containers at once, without any precedence." },
+          { "d": "All of the above are false." }
+        ],
+        "answer": "In actual fact, we cannot do that, but we can launch service process instances using the scale action. This service name will resolve to all replica IP addresses."
+      },
+      {
+        "id": 25,
+        "question": "What does the execution of docker-compose down do?",
+        "options": [
+          { "a": "It will stop all running containers associated with an application." },
+          { "b": "It will try to stop all running containers associated with an application." },
+          { "c": "It will try to stop all running containers associated with an application. Once they're all stopped, it will remove them." },
+          { "d": "It will try to stop all running containers associated with an application. Once they're all stopped, it will remove them, along with all of their associated resources, unless they were defined externally." }
+        ],
+        "answer": "It will try to stop all running containers associated with an application. Once they're all stopped, it will remove them, along with all of their associated resources, unless they were defined externally."
+      },
+      {
+        "id": 26,
+        "question": "Which of these sentences is not true?",
+        "options": [
+          { "a": "Docker Content Trust is based on TUF." },
+          { "b": "TUF was developed to ensure software updating processes." },
+          { "c": "It is not possible to validate new software releases." },
+          { "d": "All of the preceding statements are false." }
+        ],
+        "answer": "It is not possible to validate new software releases."
+      },
+      {
+        "id": 27,
+        "question": "Which of the following names represent Docker Content Trust keys used to validate image content?",
+        "options": [
+          { "a": "Targets" },
+          { "b": "Users" },
+          { "c": "Groups" },
+          { "d": "Timestamp" }
+        ],
+        "answer": "Targets"
+      },
+      {
+        "id": 28,
+        "question": "How can we ensure that the busybox:latest release is, in fact, the latest one?",
+        "options": [
+          { "a": "We cannot ensure the freshness of images." },
+          { "b": "busybox:latest indicates that this image is the latest one created." },
+          { "c": "Content Trust will validate the freshness of images; therefore, we can ensure that the host really executes the busybox:latest image, although we cannot ensure that it is the latest one." },
+          { "d": "All of the preceding statements are false." }
+        ],
+        "answer": "All of the preceding statements are false."
+      },
+      {
+        "id": 29,
+        "question": "Why will we obtain a denied: requested access to the resource is denied error when trying to sign busybox:trusted?",
+        "options": [
+          { "a": "This image does not exist." },
+          { "b": "We are not allowed to modify that repository." },
+          { "c": "Docker Content Trust was probably not enabled." },
+          { "d": "All of the preceding." }
+        ],
+        "answer": "All of the preceding."
+      },
+      {
+        "id": 30,
+        "question": "We lost our root key because we changed our laptop. Which of the following statements is true?",
+        "options": [
+          { "a": "If we don't have a key under .docker/trust/private, a new one will be generated when signing." },
+          { "b": "We can recover the private root key if we perform a backup." },
+          { "c": "If we generate a new key, our old images will become untrusted and we will need to resign them." },
+          { "d": "All of the preceding statements are true." }
+        ],
+        "answer": "All of the preceding statements are true."
+      },
+      {
+        "id": 31,
+        "question": "Which of these sentences is true?",
+        "options": [
+          { "a": "Kubernetes and Swarm are orchestrators that run distributed applications." },
+          { "b": "Orchestration replicates application logic into container-based objects." },
+          { "c": "It is not possible to manage application data in distributed environments." },
+          { "d": "All of the preceding sentences are false." }
+        ],
+        "answer": "Kubernetes and Swarm are orchestrators that run distributed applications."
+      },
+      {
+        "id": 32,
+        "question": "What do orchestrators manage?",
+        "options": [
+          { "a": "Application components' data." },
+          { "b": "Application components' logic." },
+          { "c": "Application components' resilience." },
+          { "d": "All of the preceding options are incorrect." }
+        ],
+        "answer": "Application components' resilience."
+      },
+      {
+        "id": 33,
+        "question": "What challenges do we have when we deploy applications with multiple components in distributed environments?",
+        "options": [
+          { "a": "Application component networking." },
+          { "b": "Application component logic." },
+          { "c": "Application component resilience." },
+          { "d": "None of the preceding options are correct." }
+        ],
+        "answer": [
+          "Application component networking.",
+          "Application component resilience."
+        ]
+      },
+      {
+        "id": 34,
+        "question": "What features does orchestration provide to application deployments?",
+        "options": [
+          { "a": "We deploy application components by setting the number of replicas required to be considered healthy." },
+          { "b": "Application components can be scaled up or down as required in your environment and the orchestrator will launch the required instances." },
+          { "c": "Application components are updated all at once." },
+          { "d": "None of the preceding options are correct." }
+        ],
+        "answer": [
+          "We deploy application components by setting the number of replicas required to be considered healthy.",
+          "Application components can be scaled up or down as required in your environment and the orchestrator will launch the required instances."
+        ]
+      },
+      {
+        "id": 35,
+        "question": "How does an orchestrator choose where to run application components?",
+        "options": [
+          { "a": "Nodes with enough resources can receive workloads." },
+          { "b": "We can label nodes to fix some components on specific nodes." },
+          { "c": "The orchestrator will review the defined rules to choose where to run each component." },
+          { "d": "All of the preceding sentences are correct." }
+        ],
+        "answer": "All of the preceding sentences are correct."
+      },
+      {
+        "id": 36,
+        "question": "Choose all of the false statements from the following options:",
+        "options": [
+          { "a": "Docker Swarm is the only orchestrator that can work with Docker." },
+          { "b": "Docker Swarm comes included out of the box with Docker Engine." },
+          { "c": "Docker Swarm will allow us to deploy applications on a pool of nodes working together, known as a cluster." },
+          { "d": "All of the preceding statements are false." }
+        ],
+        "answer": "Docker Swarm is the only orchestrator that can work with Docker."
+      },
+      {
+        "id": 37,
+        "question": "Which of the following statements are false regarding what Swarm provides by default?",
+        "options": [
+          { "a": "Service discovery." },
+          { "b": "Internal load balancing." },
+          { "c": "Overlay networking among distributed containers on cluster nodes." },
+          { "d": "All of the preceding statements are false." }
+        ],
+        "answer": "All of the preceding statements are false."
+      },
+      {
+        "id": 38,
+        "question": "Which of the following statements are true in relation to managers?",
+        "options": [
+          { "a": "We can't create replicated services with tasks running on managers." },
+          { "b": "There is just one leader node on each cluster that manages all Swarm cluster changes and object statuses." },
+          { "c": "If the leader node dies, all the changes will be frozen until the leader node is healthy again." },
+          { "d": "All of the preceding statements are true." }
+        ],
+        "answer": "All of the preceding statements are true."
+      },
+      {
+        "id": 39,
+        "question": "Which of the following statements are false in relation to workers?",
+        "options": [
+          { "a": "Worker nodes just run workloads." },
+          { "b": "If we drain a worker node, all the workloads running on that node will be moved to other available nodes." },
+          { "c": "Swarm roles can be changed for any node in the cluster whenever this is required." },
+          { "d": "All of the preceding statements are true." }
+        ],
+        "answer": "All of the preceding statements are true."
+      },
+      {
+        "id": 40,
+        "question": "Which of the following statements are false about Swarm Stacks?",
+        "options": [
+          { "a": "By default, all Stacks will be deployed on their own networks." },
+          { "b": "Stacks will use Docker Compose files to define all application components." },
+          { "c": "Everything that's used for a Stack should be defined inside the docker-compose file. We can't add external objects." },
+          { "d": "All of the preceding statements are true." }
+        ],
+        "answer": "Everything that's used for a Stack should be defined inside the docker-compose file. We can't add external objects." 
+      },
+      {
+        "id": 41,
+        "question": "Which of these features is not included in Kubernetes by default?",
+        "options": [
+          { "a": "An internal key-value store." },
+          { "b": "Network communication between containers distributed on different Docker hosts." },
+          { "c": "Controllers for deploying workload updates without service interruptions." },
+          { "d": "None of these features are included." }
+        ],
+        "answer": "Network communication between containers distributed on different Docker hosts."
+      },
+      {
+        "id": 42,
+        "question": "Which of these statements is true about pods?",
+        "options": [
+          { "a": "Pods always run in pairs to provide an application with high availability." },
+          { "b": "Pods are the minimum unit of deployment on Kubernetes." },
+          { "c": "We can deploy more than one container per pod." },
+          { "d": "We need to choose which containers in a pod should be replicated when pods are scaled." }
+        ],
+        "answer": [
+          "Pods are the minimum unit of deployment on Kubernetes.",
+          "We can deploy more than one container per pod."
+        ]
+      },
+      {
+        "id": 43,
+        "question": "Which of these statements is true about pods?",
+        "options": [
+          { "a": "All pod containers run using a unique network namespace." },
+          { "b": "All containers within a pod can share volumes." },
+          { "c": "All pods running on Docker Engine are accessible from the host using their IP addresses." },
+          { "d": "All of these statements are true." }
+        ],
+        "answer": "All containers within a pod can share volumes."
+      },
+      {
+        "id": 44,
+        "question": "Kubernetes provides different controllers to deploy application workloads. Which of these statements is true?",
+        "options": [
+          { "a": "DaemonSet will run one replica on each cluster node." },
+          { "b": "ReplicaSet will allow us to scale application pods up or down." },
+          { "c": "Deployments are higher-level resources. They manage ReplicaSet." },
+          { "d": "All of these statements are true." }
+        ],
+        "answer": "All of these statements are true."
+      },
+      {
+        "id": 45,
+        "question": "How can we expose services to users in Kubernetes? (Which of these statements is false?)",
+        "options": [
+          { "a": "ClusterIP services provide a virtual IP accessible to users." },
+          { "b": "NodePort services listen on all nodes and route traffic using the provided ClusterIP to reach all service backends." },
+          { "c": "LoadBalancer creates simple load balancers on cloud providers to load balance requests to service backends." },
+          { "d": "Ingress controllers help us to use single endpoints (one per ingress controller) to load balance requests to non-published services." }
+        ],
+        "answer": "Ingress controllers help us to use single endpoints (one per ingress controller) to load balance requests to non-published services."
+      },
+      {
+        "id": 46,
+        "question": "Which of these components is not part of the Docker Enterprise platform?",
+        "options": [
+          { "a": "DTR." },
+          { "b": "Docker Enterprise Engine." },
+          { "c": "Docker Machine." },
+          { "d": "All of these are part of the Docker Enterprise platform." }
+        ],
+        "answer": "Docker Machine."
+      },
+      {
+        "id": 47,
+        "question": "Which of these statements are true about Docker Community and Docker Enterprise?",
+        "options": [
+          { "a": "Docker Enterprise provides an enterprise-ready platform." },
+          { "b": "We cannot deploy Docker Swarm to production." },
+          { "c": "Kubernetes is not supported in Docker Enterprise; only Docker Swarm is supported." },
+          { "d": "Docker Registry is an enterprise-ready registry." }
+        ],
+        "answer":[
+          "Docker Enterprise provides an enterprise-ready platform.",
+          "Docker Registry is an enterprise-ready registry."
+        ]
+      },
+      {
+        "id": 48,
+        "question": "Which Docker components are required to deploy a KaaS solution?",
+        "options": [
+          { "a": "Docker Enterprise Engine." },
+          { "b": "UCP." },
+          { "c": "Kubernetes." },
+          { "d": "DTR." }
+        ],
+        "answer": [
+          "Docker Enterprise Engine.",
+          "UCP.",
+          "Kubernetes."
+        ]
+      },
+      {
+        "id": 49,
+        "question": "Which of the following statements are true for deploying a Docker Enterprise environment?",
+        "options": [
+          { "a": "We use fixed IP addresses for manager nodes only." },
+          { "b": "We just route traffic to one of the manager nodes." },
+          { "c": "We need to deploy a CNI after UCP completes the Kubernetes installation." },
+          { "d": "None of the above." }
+        ],
+        "answer": "None of the above."
+      },
+      {
+        "id": 50,
+        "question": "What is the minimum number of nodes required to execute Linux workloads on a Docker Enterprise platform with high availability?",
+        "options": [
+          { "a": "We need to deploy three managers, three workers with DTR, and one Linux worker with enough resources to run all workloads." },
+          { "b": "We need to deploy three managers with DTR running on them and two Linux workers." },
+          { "c": "We need to deploy three managers, three workers with DTR, and two Linux workers." },
+          { "d": "All these options are valid." }
+        ],
+        "answer": "We need to deploy three managers, three workers with DTR, and two Linux workers."
+      },
+      {
+        "id": 51,
+        "question": "Which of these sentences are true?",
+        "options": [
+          { "a": "The Docker UCP installation process will also install the Docker Enterprise Engine on our hosts." },
+          { "b": "UCP provides an integrated RBAC system that will help us to authenticate and authorize our users against its database." },
+          { "c": "Docker UCP provides two kinds of access: the web UI and the UCP bundle." },
+          { "d": "All of the above sentences are true." }
+        ],
+        "answer": "All of the above sentences are true."
+      },
+      {
+        "id": 52,
+        "question": "Which of these sentences is not true about a docker/ucp image?",
+        "options": [
+          { "a": "This image will provide UCP's backup and restore." },
+          { "b": "We should always use the latest docker/ucp release version in our environment." },
+          { "c": "Docker UCP can be completely removed using a docker/ucp image." },
+          { "d": "The upgrade process must be executed manually on each cluster's node." }
+        ],
+        "answer": "Docker UCP can be completely removed using a docker/ucp image."
+      },
+      {
+        "id": 53,
+        "question": "What have we learned about the UCP installation process (which of the following is true)?",
+        "options": [
+          { "a": "We can change the UCP controller and Kubernetes ports using special arguments." },
+          { "b": "We can isolate the control plane using --data-path-addr to specify an interface or an IP address for the data plane." },
+          { "c": "We can only have one subject alias name for the UCP environment and, by default, this will be the manager's IP address." },
+          { "d": "We will install UCP on the manager using the docker/ucp install procedure and then we will join worker nodes." }
+        ],
+        "answer": [
+          "We can change the UCP controller and Kubernetes ports using special arguments.",
+          "We can isolate the control plane using --data-path-addr to specify an interface or an IP address for the data plane.",
+          "We will install UCP on the manager using the docker/ucp install procedure and then we will join worker nodes."
+        ]
+      },
+      {
+        "id": 54,
+        "question": "Which of the following is true about high availability in UCP?",
+        "options": [
+          { "a": "UCP is deployed on top of a Docker Swarm cluster, so we will need an odd number of nodes to provide high availability." },
+          { "b": "We will need to deploy Kubernetes with high availability once UCP is installed." },
+          { "c": "An external load balancer is required to distribute client requests between different nodes using a transparent-proxy (passthrough) to allow managers to provide end-to-end TLS tunnels." },
+          { "d": "We can check a manager's availability using the https://<ucp-manager-url>/_ping endpoint." }
+        ],
+        "answer": [
+          "UCP is deployed on top of a Docker Swarm cluster, so we will need an odd number of nodes to provide high availability.",
+          "An external load balancer is required to distribute client requests between different nodes using a transparent-proxy (passthrough) to allow managers to provide end-to-end TLS tunnels.",
+          "We can check a manager's availability using the https://<ucp-manager-url>/_ping endpoint."
+        ]
+      },
+      {
+        "id": 55,
+        "question": "Which one of these roles is not included in UCP by default?",
+        "options": [
+          { "a": "Privileged" },
+          { "b": "Full Control" },
+          { "c": "Administrator" },
+          { "d": "Scheduler" }
+        ],
+        "answer": "Scheduler."
+      },
+      {
+        "id": 56,
+        "question": "Which labels are required to publish a service using Interlock?",
+        "options": [
+          { "a": "com.docker.lb.backend_mode" },
+          { "b": "com.docker.lb.port" },
+          { "c": "com.docker.lb.hosts" },
+          { "d": "com.docker.lb.network" }
+        ],
+        "answer": [
+          "com.docker.lb.port",
+          "com.docker.lb.hosts"
+        ]
+      },
+      {
+        "id": 57,
+        "question": "Which one of these processes is not part of Interlock?",
+        "options": [
+          { "a": "ucp-interlock" },
+          { "b": "ucp-interlock-controller" },
+          { "c": "ucp-interlock-extension" },
+          { "d": "ucp-interlock-proxy" }
+        ],
+        "answer": "ucp-interlock-extension."
+      },
+      {
+        "id": 58,
+        "question": "Where do Interlock processes run within Docker Enterprise nodes?",
+        "options": [
+          { "a": "ucp-interlock runs on Docker Swarm's leader." },
+          { "b": "ucp-interlock-extension runs on any manager." },
+          { "c": "ucp-interlock-proxy runs only on workers." },
+          { "d": "None of the above answers are correct." }
+        ],
+        "answer": [
+          "ucp-interlock runs on Docker Swarm's leader.",
+          "ucp-interlock-extension runs on any manager."
+        ]
+      },
+      {
+        "id": 59,
+        "question": "Which features does Interlock support?",
+        "options": [
+          { "a": "SSL/TLS endpoint management" },
+          { "b": "Transparent proxy or SSL/TLS passthrough" },
+          { "c": "Dynamic configuration using the Docker API" },
+          { "d": "TCP/UDP publishing" }
+        ],
+        "answer": [
+          "SSL/TLS endpoint management",
+          "Transparent proxy or SSL/TLS passthrough",
+          "Dynamic configuration using the Docker API",
+          "TCP/UDP publishing"
+        ]
+      },
+      {
+        "id": 60,
+        "question": "Which of the following statements regarding the publishing of applications on container-orchestrated environments are true?",
+        "options": [
+          { "a": "Ingress controllers and Interlock have a common logic using reverse proxy services for publishing applications." },
+          { "b": "Ingress controllers help us to publish applications securely by exposing only required services." },
+          { "c": "Interlock requires access to an application's front service networks." },
+          { "d": "None of these premises are true." }
+        ],
+        "answer": [
+          "Ingress controllers and Interlock have a common logic using reverse proxy services for publishing applications.",
+          "Ingress controllers help us to publish applications securely by exposing only required services.",
+          "Interlock requires access to an application's front service networks."
+        ]
+      }
+    ]
+  }
